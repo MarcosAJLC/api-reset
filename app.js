@@ -1,5 +1,8 @@
 import dotenv from 'dotenv';
-dotenv.config();
+if (process.env.NODE_ENV !== 'production') {
+  const dotenv = await import('dotenv');
+  dotenv.config();
+}
 import express from 'express';
 import multer from 'multer';
 import homeR from './src/routes/homeRoutes.js';
@@ -24,12 +27,12 @@ class App {
   }
   routes() {
     this.app.use('/', homeR);
-    this.app.use('/users/', userR);
-    this.app.use('/tokens/', tokenR);
-    this.app.use('/student/', StudentC);
-    this.app.use('/photos/', PhotoC);
-    this.app.use('/center/', trainingCenter);
-    this.app.use('/plan/', workoutC);
+    this.app.use('/users', userR);
+    this.app.use('/tokens', tokenR);
+    this.app.use('/students', StudentC);
+    this.app.use('/photos', PhotoC);
+    this.app.use('/centers', trainingCenter);
+    this.app.use('/plans', workoutC);
   }
   errorsHandle() {
     this.app.use((err, req, res, next) => {
@@ -41,7 +44,7 @@ class App {
         return res.status(400).json({ erro: err.message });
       }
 
-      return res.status(500).json({ erro: 'Internal server erro' });
+      return res.status(500).json({ erro: 'Internal server error' });
     });
   }
 }
