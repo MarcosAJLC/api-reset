@@ -1,8 +1,5 @@
 import dotenv from 'dotenv';
-if (process.env.NODE_ENV !== 'production') {
-  const dotenv = await import('dotenv');
-  dotenv.config();
-}
+dotenv.config();
 import express from 'express';
 import multer from 'multer';
 import homeR from './src/routes/homeRoutes.js';
