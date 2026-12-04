@@ -70,7 +70,7 @@ class UserC {
     try {
       const { data, error } = await db
         .from('users')
-        .select('id,name,email,role,created_at');
+        .select('id,name,email,role,created_at,password');
 
       if (error) {
         return res.status(400).json({ erro: error.message });
